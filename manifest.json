@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "OLX Chat Inline",
-  "version": "1.0.0",
-  "description": "Abre o chat da OLX dentro da propria pagina do anuncio, sem abrir uma nova janela.",
+  "version": "1.1.0",
+  "description": "Dá lances em anúncios da OLX direto da listagem e abre o chat num painel lateral, sem abrir nova janela.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",

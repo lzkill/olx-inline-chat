@@ -18,8 +18,10 @@ num painel lateral, em vez de abrir uma nova janela.
 - Botão flutuante **"Chat do anúncio"** no canto inferior direito faz o mesmo.
 
 ### Na listagem / busca
-- Passe o mouse sobre um resultado: aparece um botão **Chat** no canto do card, que
-  abre a conversa daquele anúncio no painel, **sem sair da listagem**.
+- Passe o mouse sobre um resultado: aparece um botão **Dar lance** no canto do card.
+  Ele abre um popover com o valor (pré-preenchido com o preço do card); **Enviar lance**
+  manda a oferta direto, **sem sair da listagem**. O botão **Chat** do popover abre a
+  conversa daquele anúncio no painel. `Esc` ou clique fora fecha o popover.
 - O botão flutuante vira **"Conversas"** e abre a lista completa de conversas.
 - Uma conversa aberta por um card não é trocada sozinha quando a listagem muda de
   página; já na página de um anúncio, o painel acompanha a navegação entre anúncios.
@@ -48,6 +50,15 @@ num painel lateral, em vez de abrir uma nova janela.
 - O botão que aparece sobre os cards é **um só elemento flutuante que segue o card sob
   o mouse**, dentro do Shadow DOM da extensão. Nada é injetado no DOM da OLX, então
   re-renders do React, scroll infinito e paginação funcionam sem nenhum observer.
+
+## Lance
+
+O lance é o mesmo `POST https://payment-by-chat-api.olx.com.br/negotiation/offer` que o
+app de chat faz (`{"ad":{"listId":"…"},"offeredPrice":<centavos>}`, com os cabeçalhos
+`user-platform: web` e `x-olx-team-key`). A chamada sai do service worker, que não
+sofre CORS e leva os cookies de sessão da OLX (host_permissions). Uma regra de sessão
+do `declarativeNetRequest`, restrita a requisições fora de abas, troca `Origin`/`Referer`
+para `https://chat.olx.com.br`, como na chamada original.
 
 ## Carregamento
 
